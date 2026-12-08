@@ -63,6 +63,10 @@
     }
 
     state.ready = (async () => {
+      if (window.BHAJAN_APP_VERSION_READY) {
+        await window.BHAJAN_APP_VERSION_READY;
+      }
+
       if (!window.initSqlJs) {
         console.warn('sql.js is not loaded; falling back to original file-based loading.');
         return null;

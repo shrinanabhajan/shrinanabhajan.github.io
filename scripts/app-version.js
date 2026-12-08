@@ -85,5 +85,5 @@
   }
 
   window.BHAJAN_APP_VERSION = localStorage.getItem(STORAGE_KEY) || '0';
-  bootstrapVersion();
+  window.BHAJAN_APP_VERSION_READY = bootstrapVersion();
 }());

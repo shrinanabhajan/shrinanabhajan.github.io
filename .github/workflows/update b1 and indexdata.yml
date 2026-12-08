@@ -1,11 +1,11 @@
-name: Update Index B1, Index Data, and SQLite DB
+name: Update Bhajan Data and SQLite DB
 
 on:
   push:
     branches:
       - main
     paths:
-      - "bhajans/b1/*.txt"
+      - "bhajans/**/*.txt"
 
 jobs:
   update-everything:

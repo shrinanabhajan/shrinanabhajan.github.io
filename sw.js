@@ -128,6 +128,11 @@ self.addEventListener('fetch', function (event) {
             if (cached) {
               return cached;
             }
+            if (url.pathname.toLowerCase().endsWith('/db/bhajans.sqlite')) {
+              return caches.match('./db/bhajans.sqlite').then(function (cachedDatabase) {
+                return cachedDatabase || new Response('', { status: 503 });
+              });
+            }
             return caches.match('./index.html');
           });
         })
